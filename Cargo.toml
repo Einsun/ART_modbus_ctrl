@@ -1,0 +1,30 @@
+[package]
+name = "art_crl"
+version = "1.0.0"
+authors = ["EINSUN <917703403@qq.com>"]
+license = "MIT"
+license-file = "LICENSE"
+edition = "2021"
+build = "build.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+configparser = "3.0"
+rand = "0.8"
+image = "0.24"
+eframe = "0.24"
+egui = "0.24"
+
+# 显式添加 winapi 并开启所需 feature
+[target.'cfg(windows)'.dependencies]
+winapi = { version = "0.3", features = [
+    "winuser",
+    "windef",
+    "libloaderapi",
+    "shellapi",
+    "errhandlingapi"
+] }
+
+[build-dependencies]
+winres = "0.1"   # 用于 Windows exe 嵌入图标
